@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simantini Bhosale — UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0F0E0C;
+  --paper: #F5F2EC;
+  --muted: #8A8780;
+  --accent: #1A3A2A;
+  --accent-light: #E8F0EB;
+  --amber: #C8721A;
+  --amber-light: #FDF3E8;
+  --line: rgba(15,14,12,0.12);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(245,242,236,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--line);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--ink);
+  color: var(--paper) !important;
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 12px !important;
+  letter-spacing: 0.05em !important;
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-cta:hover { background: var(--accent) !important; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 120px 48px 80px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -120px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26,58,42,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 5px 14px; border-radius: 40px;
+  margin-bottom: 24px;
+  font-weight: 500;
+  opacity: 0; animation: fadeUp 0.6s 0.1s ease forwards;
+}
+.hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 0.7s 0.2s ease forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.75;
+  margin-bottom: 40px;
+  opacity: 0; animation: fadeUp 0.7s 0.35s ease forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; align-items: center;
+  opacity: 0; animation: fadeUp 0.7s 0.45s ease forwards;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+.btn-secondary {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 0.2s;
+}
+.btn-secondary:hover { color: var(--ink); }
+.arrow { display: inline-block; transition: transform 0.2s; }
+.btn-secondary:hover .arrow { transform: translateX(3px); }
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 48px; padding-top: 40px;
+  border-top: 0.5px solid var(--line);
+  opacity: 0; animation: fadeUp 0.7s 0.55s ease forwards;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  display: block;
+}
+.stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+
+/* Hero badge panel */
+.hero-right {
+  position: relative;
+  opacity: 0; animation: fadeIn 0.9s 0.4s ease forwards;
+}
+.hero-card {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 36px;
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(200,114,26,0.25) 0%, transparent 70%);
+}
+.hcard-label {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(245,242,236,0.45); margin-bottom: 20px;
+}
+.hcard-award {
+  font-family: var(--font-display);
+  font-size: 22px; line-height: 1.2;
+  margin-bottom: 10px;
+}
+.hcard-award em { color: var(--amber); font-style: italic; }
+.hcard-sub { font-size: 13px; color: rgba(245,242,236,0.6); margin-bottom: 28px; line-height: 1.5; }
+.hcard-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hcard-tag {
+  font-size: 11px; padding: 5px 12px; border-radius: 20px;
+  background: rgba(245,242,236,0.1);
+  color: rgba(245,242,236,0.75);
+  border: 0.5px solid rgba(245,242,236,0.15);
+  letter-spacing: 0.02em;
+}
+
+.avail-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #1A6B3A; background: #D8F0E1;
+  padding: 5px 12px; border-radius: 20px; margin-top: 20px;
+  font-weight: 500;
+}
+.avail-dot { width: 6px; height: 6px; border-radius: 50%; background: #1A6B3A; animation: pulse 2s infinite; }
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  overflow: hidden; padding: 14px 0;
+  background: var(--paper);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: scroll 28s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 24px;
+  padding: 0 24px;
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.marquee-sep { color: var(--amber); }
+
+/* ── SECTION SHELLS ── */
+.section { padding: 100px 48px; }
+.section-header { margin-bottom: 64px; }
+.section-eyebrow {
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ── WORK ── */
+.work-grid { display: flex; flex-direction: column; gap: 3px; }
+
+.project-card {
+  border: 0.5px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+  transition: border-color 0.2s;
+  background: var(--paper);
+}
+.project-card:hover { border-color: rgba(15,14,12,0.3); }
+.project-card.reverse { direction: rtl; }
+.project-card.reverse > * { direction: ltr; }
+
+.project-content {
+  padding: 52px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.project-tag {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.project-tag span {
+  background: var(--accent-light); color: var(--accent);
+  padding: 3px 10px; border-radius: 20px; font-weight: 500;
+}
+.award-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber-light); color: var(--amber);
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px; font-weight: 500; margin-bottom: 14px;
+}
+.project-num {
+  font-family: var(--font-display);
+  font-size: 11px; color: var(--line); margin-bottom: 8px;
+}
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.project-desc {
+  font-size: 14px; color: var(--muted); line-height: 1.7;
+  margin-bottom: 28px; max-width: 360px;
+}
+.project-metrics {
+  display: flex; gap: 24px; margin-bottom: 32px;
+  padding: 16px 0; border-top: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line);
+}
+.metric { }
+.metric-val {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: -0.02em; color: var(--ink);
+  display: block;
+}
+.metric-val.amber { color: var(--amber); }
+.metric-label { font-size: 11px; color: var(--muted); }
+.project-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+  align-self: flex-start;
+}
+.project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+.project-visual {
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.project-visual.dark { background: var(--ink); }
+.project-visual.amber-bg { background: var(--amber-light); }
+.project-visual.warm { background: #F0EBE3; }
+
+.visual-mock {
+  width: 85%; max-width: 380px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  position: relative; z-index: 1;
+  transform: perspective(600px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.3s ease;
+}
+.project-visual:hover .visual-mock {
+  transform: perspective(600px) rotateY(-1deg) rotateX(0deg);
+}
+.mock-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+}
+.mock-dots { display: flex; gap: 5px; }
+.mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+.mock-title { font-size: 11px; color: #888; margin-left: auto; }
+.mock-bar { height: 8px; background: #F0F0F0; border-radius: 4px; margin-bottom: 8px; }
+.mock-bar.w100 { width: 100%; }
+.mock-bar.w75 { width: 75%; }
+.mock-bar.w55 { width: 55%; }
+.mock-bar.w85 { width: 85%; background: var(--accent-light); }
+.mock-bar.accent-bar { background: var(--accent); height: 6px; }
+.mock-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; padding: 4px 10px; border-radius: 20px;
+  background: var(--accent-light); color: var(--accent);
+  margin-top: 10px; font-weight: 500;
+}
+.mock-hud {
+  background: var(--ink);
+  border-radius: 12px; padding: 16px; margin-top: 0;
+  color: var(--paper);
+}
+.mock-hud-label { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,242,236,0.4); margin-bottom: 6px; }
+.mock-hud-val { font-family: var(--font-display); font-size: 20px; color: var(--paper); }
+.mock-hud-sub { font-size: 10px; color: var(--amber); margin-top: 2px; }
+.mock-gauge {
+  width: 100%; height: 4px; background: rgba(245,242,236,0.1); border-radius: 2px; margin-top: 10px; overflow: hidden;
+}
+.mock-gauge-fill { height: 100%; width: 72%; background: linear-gradient(90deg, var(--accent), var(--amber)); border-radius: 2px; }
+.mock-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.mock-icon-box {
+  width: 32px; height: 32px; border-radius: 8px; background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.mock-text-group { flex: 1; }
+.mock-chart { display: flex; align-items: flex-end; gap: 4px; height: 40px; margin-top: 10px; }
+.mock-col { flex: 1; border-radius: 3px 3px 0 0; background: var(--accent-light); }
+.mock-col.hi { background: var(--accent); }
+.mock-eco-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #1A6B3A, #4CAF50); margin: 4px 0; }
+
+/* ── EXPERIENCE SECTION ── */
+.exp-section { background: var(--ink); color: var(--paper); }
+.exp-section .section-title { color: var(--paper); }
+.exp-section .section-title em { color: var(--amber); }
+.exp-section .section-eyebrow { color: rgba(245,242,236,0.4); }
+
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.exp-card {
+  background: rgba(245,242,236,0.04);
+  border: 0.5px solid rgba(245,242,236,0.1);
+  border-radius: 16px; padding: 36px;
+  transition: background 0.2s;
+}
+.exp-card:hover { background: rgba(245,242,236,0.07); }
+.exp-period {
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(245,242,236,0.35); margin-bottom: 10px;
+}
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: -0.02em;
+  color: var(--paper); margin-bottom: 4px; line-height: 1.2;
+}
+.exp-company { font-size: 13px; color: var(--amber); margin-bottom: 16px; font-weight: 500; }
+.exp-bullets { list-style: none; }
+.exp-bullets li {
+  font-size: 13px; color: rgba(245,242,236,0.65); line-height: 1.65;
+  padding: 5px 0; border-bottom: 0.5px solid rgba(245,242,236,0.07);
+  display: flex; gap: 8px;
+}
+.exp-bullets li::before { content: '→'; color: var(--amber); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+.exp-metric {
+  display: inline-block;
+  color: var(--paper); font-weight: 500; background: rgba(200,114,26,0.2);
+  padding: 1px 6px; border-radius: 4px;
+}
+
+/* ── SKILLS ── */
+.skills-section {
+  background: var(--paper);
+  border-top: 0.5px solid var(--line);
+}
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.skill-card {
+  border: 0.5px solid var(--line);
+  border-radius: 16px; padding: 28px 24px;
+  background: var(--paper);
+  transition: background 0.2s, border-color 0.2s;
+}
+.skill-card:hover { background: var(--accent-light); border-color: rgba(26,58,42,0.2); }
+.skill-icon { font-size: 22px; margin-bottom: 14px; }
+.skill-name {
+  font-family: var(--font-display);
+  font-size: 16px; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 10px;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-tag {
+  font-size: 10px; padding: 3px 8px; border-radius: 10px;
+  background: rgba(15,14,12,0.06); color: var(--muted);
+}
+
+/* ── ABOUT ── */
+.about-section { border-top: 0.5px solid var(--line); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -0.02em; line-height: 1.2;
+  margin-bottom: 24px;
+}
+.about-text h2 em { font-style: italic; color: var(--accent); }
+.about-text p {
+  font-size: 15px; color: var(--muted); line-height: 1.8;
+  margin-bottom: 16px;
+}
+.about-creds { }
+.cred-item {
+  padding: 20px 0; border-bottom: 0.5px solid var(--line);
+  display: grid; grid-template-columns: 60px 1fr;
+  gap: 16px; align-items: start;
+}
+.cred-year { font-size: 12px; color: var(--muted); padding-top: 2px; }
+.cred-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.cred-sub { font-size: 12px; color: var(--muted); }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--ink); color: var(--paper);
+  text-align: center; padding: 100px 48px;
+}
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.03em; line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-section h2 em { font-style: italic; color: var(--amber); }
+.cta-section p { font-size: 16px; color: rgba(245,242,236,0.55); margin-bottom: 40px; }
+.cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-white {
+  background: var(--paper); color: var(--ink);
+  text-decoration: none; padding: 14px 30px;
+  border-radius: 40px; font-size: 14px; font-weight: 500;
+  transition: transform 0.15s, background 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-white:hover { transform: translateY(-2px); background: #fff; }
+.btn-ghost {
+  background: transparent; color: rgba(245,242,236,0.7);
+  text-decoration: none; padding: 14px 30px;
+  border-radius: 40px; font-size: 14px;
+  border: 0.5px solid rgba(245,242,236,0.2);
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { border-color: rgba(245,242,236,0.5); color: var(--paper); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 32px 48px; background: var(--ink);
+  border-top: 0.5px solid rgba(245,242,236,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer p { font-size: 12px; color: rgba(245,242,236,0.35); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 12px; color: rgba(245,242,236,0.45); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--paper); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.fade-in-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+  .hero-right { display: none; }
+  .section { padding: 72px 24px; }
+  .project-card { grid-template-columns: 1fr; min-height: auto; }
+  .project-visual { min-height: 260px; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Simantini Bhosale</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="mailto:simantinibhosale0130@gmail.com" class="nav-cta">Hire me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span></span>
+      Available for Werkstudent roles · Ingolstadt & Munich
+    </div>
+    <h1>
+      Designing <em>interfaces</em><br>
+      humans trust
+    </h1>
+    <p class="hero-desc">
+      M.Sc. UX Design candidate at TH Ingolstadt. ACM-published HMI researcher.
+      2+ years designing B2B SaaS, automotive interfaces, and mobile experiences
+      that users actually enjoy.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View my work <span>↓</span></a>
+      <a href="https://drive.google.com/file/d/1KJW3TvpL2vmb7cmnPs_nPeepgdLI8UxM/view?usp=drive_link" class="btn-secondary" target="_blank">Download resume <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">2+</span>
+        <span class="stat-label">Years experience</span>
+      </div>
+      <div>
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Products shipped</span>
+      </div>
+      <div>
+        <span class="stat-num">2×</span>
+        <span class="stat-label">ACM published</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hcard-label">Latest recognition</div>
+      <div class="hcard-award">
+        <em>2nd Place</em> —<br>
+        Student Research Competition
+      </div>
+      <div class="hcard-sub">
+        MuC 2025 · Mensch und Computer Conference<br>
+        ACM & Gesellschaft für Informatik, Germany
+      </div>
+      <div class="hcard-tags">
+        <span class="hcard-tag">ACM Digital Library</span>
+        <span class="hcard-tag">Automotive HMI</span>
+        <span class="hcard-tag">Safety-critical UX</span>
+        <span class="hcard-tag">TH Ingolstadt</span>
+        <span class="hcard-tag">AVL collaboration</span>
+      </div>
+      <div class="avail-badge">
+        <span class="avail-dot"></span>
+        Open to Werkstudent opportunities
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Figma <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">HMI Design <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">User Research <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">ACM Published <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Design Systems <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Prototyping <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Usability Testing <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">WCAG Accessibility <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">B2B SaaS <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Automotive UX <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">TH Ingolstadt <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Agile / Scrum <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">MuC 2025 Award <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Figma <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">HMI Design <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">User Research <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">ACM Published <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Design Systems <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Prototyping <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Usability Testing <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">WCAG Accessibility <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">B2B SaaS <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Automotive UX <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">TH Ingolstadt <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">Agile / Scrum <span class="marquee-sep">·</span></span>
+    <span class="marquee-item">MuC 2025 Award <span class="marquee-sep">·</span></span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="section-header fade-in-up">
+    <span class="section-eyebrow">Selected work</span>
+    <h2 class="section-title">Case <em>studies</em></h2>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- Project 1: AwareDoor -->
+    <div class="project-card fade-in-up">
+      <div class="project-content">
+        <div class="award-tag">🏆 ACM Published · MuC 2025 · 2nd Place Award</div>
+        <div class="project-tag">01 &nbsp;<span>Automotive HMI · Safety UX</span></div>
+        <h3 class="project-title">AwareDoor</h3>
+        <p class="project-desc">
+          An in-vehicle door safety concept using multimodal risk communication — designed in collaboration with AVL and published at Germany's leading HCI conference. Addresses the critical blind-spot moment when passengers open doors in traffic.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-val amber">ACM</span>
+            <span class="metric-label">Published research</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">2nd</span>
+            <span class="metric-label">MuC 2025 competition</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">AVL</span>
+            <span class="metric-label">Industry partner</span>
+          </div>
+        </div>
+        <a href="https://www.behance.net/gallery/234567023/AwareDoor" target="_blank" class="project-link">View case study →</a>
+      </div>
+      <div class="project-visual dark">
+        <div class="visual-mock">
+          <div class="mock-header">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#FF5F57"></div>
+              <div class="mock-dot" style="background:#FFBD2E"></div>
+              <div class="mock-dot" style="background:#28C840"></div>
+            </div>
+            <span class="mock-title">AwareDoor · HMI</span>
+          </div>
+          <div class="mock-hud">
+            <div class="mock-hud-label">Door safety status</div>
+            <div class="mock-hud-val">Risk detected</div>
+            <div class="mock-hud-sub">⚠ Cyclist approaching — 2.4m</div>
+            <div class="mock-gauge"><div class="mock-gauge-fill"></div></div>
+          </div>
+          <div style="margin-top:14px;">
+            <div class="mock-bar w85 accent-bar"></div>
+            <div class="mock-bar w75" style="margin-top:6px; background:#F0F0F0;"></div>
+          </div>
+          <div class="mock-badge">🚗 Multimodal feedback active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: InSync -->
+    <div class="project-card reverse fade-in-up">
+      <div class="project-content">
+        <div class="project-tag">02 &nbsp;<span>Mobile UX · Design Systems</span></div>
+        <h3 class="project-title">InSync</h3>
+        <p class="project-desc">
+          A mobile platform helping migrants and expats in Germany navigate cultural and workplace integration — from housing search to communication norms. Designed with iterative user testing across 3 prototypes, including 8 real user sessions with expats in Bavaria.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-val">8</span>
+            <span class="metric-label">User test sessions</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">3×</span>
+            <span class="metric-label">Design iterations</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">E2E</span>
+            <span class="metric-label">Flows designed</span>
+          </div>
+        </div>
+        <a href="https://drive.google.com/file/d/16vqVVo_XaFzmVoWWvFtgUDIhjYXMQ-Db/view?usp=drive_link" target="_blank" class="project-link">View case study →</a>
+      </div>
+      <div class="project-visual warm">
+        <div class="visual-mock" style="transform: perspective(600px) rotateY(4deg) rotateX(2deg);">
+          <div class="mock-header">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#FF5F57"></div>
+              <div class="mock-dot" style="background:#FFBD2E"></div>
+              <div class="mock-dot" style="background:#28C840"></div>
+            </div>
+            <span class="mock-title">InSync · Mobile</span>
+          </div>
+          <div class="mock-row">
+            <div class="mock-icon-box">🏠</div>
+            <div class="mock-text-group">
+              <div class="mock-bar w85" style="height:7px;background:var(--accent-light);"></div>
+              <div class="mock-bar w55" style="height:5px;background:#F0F0F0;margin-top:5px;"></div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-icon-box">💬</div>
+            <div class="mock-text-group">
+              <div class="mock-bar w100" style="height:7px;background:var(--accent-light);"></div>
+              <div class="mock-bar w75" style="height:5px;background:#F0F0F0;margin-top:5px;"></div>
+            </div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-icon-box">📋</div>
+            <div class="mock-text-group">
+              <div class="mock-bar w75" style="height:7px;background:var(--accent-light);"></div>
+              <div class="mock-bar w85" style="height:5px;background:#F0F0F0;margin-top:5px;"></div>
+            </div>
+          </div>
+          <div class="mock-badge" style="margin-top:12px;">✓ Design system aligned</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: EcoPulse -->
+    <div class="project-card fade-in-up">
+      <div class="project-content">
+        <div class="project-tag">03 &nbsp;<span>Data Viz · Sustainability</span></div>
+        <h3 class="project-title">EcoPulse</h3>
+        <p class="project-desc">
+          A sustainability dashboard helping users track and reduce their carbon footprint through gamification and community challenges. Tested 3 competing paper prototypes with real users, then iterated on the final design based on structured usability feedback.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-val">3</span>
+            <span class="metric-label">Prototypes A/B/C tested</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val amber">↑12%</span>
+            <span class="metric-label">Task completion lift</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">Mobile</span>
+            <span class="metric-label">UX first design</span>
+          </div>
+        </div>
+        <a href="https://medium.com/@simantinibhosale0130/eco-pulse-an-eco-friendly-lifestyle-app-4283d66c5216" target="_blank" class="project-link">View case study →</a>
+      </div>
+      <div class="project-visual amber-bg">
+        <div class="visual-mock">
+          <div class="mock-header">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#FF5F57"></div>
+              <div class="mock-dot" style="background:#FFBD2E"></div>
+              <div class="mock-dot" style="background:#28C840"></div>
+            </div>
+            <span class="mock-title">EcoPulse · Dashboard</span>
+          </div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Carbon footprint today</div>
+          <div style="font-family:var(--font-display);font-size:28px;letter-spacing:-0.02em;color:var(--ink);">4.2 <span style="font-size:14px;color:var(--muted)">kg CO₂</span></div>
+          <div class="mock-eco-bar" style="width:62%;"></div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:12px;">Goal: 6.8 kg/day · You're on track ✓</div>
+          <div class="mock-chart">
+            <div class="mock-col" style="height:60%;"></div>
+            <div class="mock-col hi" style="height:100%;"></div>
+            <div class="mock-col" style="height:75%;"></div>
+            <div class="mock-col" style="height:45%;"></div>
+            <div class="mock-col hi" style="height:90%;"></div>
+            <div class="mock-col" style="height:55%;"></div>
+            <div class="mock-col" style="height:70%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: Parsn SaaS -->
+    <div class="project-card reverse fade-in-up">
+      <div class="project-content">
+        <div class="project-tag">04 &nbsp;<span>B2B SaaS · Enterprise UX</span></div>
+        <h3 class="project-title">Parsn SaaS Platform</h3>
+        <p class="project-desc">
+          Led full-cycle UX design for a B2B enterprise SaaS platform at Parsn Technologies — from user research and wireframes to developer-ready Figma specs. Improved key metrics through A/B testing and cross-functional collaboration.
+        </p>
+        <div class="project-metrics">
+          <div class="metric">
+            <span class="metric-val amber">−30%</span>
+            <span class="metric-label">Handoff revisions</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">+12%</span>
+            <span class="metric-label">Task completion</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">A/B</span>
+            <span class="metric-label">Nav concepts tested</span>
+          </div>
+        </div>
+        <a href="https://linkedin.com/in/simantini-bhosale" target="_blank" class="project-link">View on LinkedIn →</a>
+      </div>
+      <div class="project-visual">
+        <div class="visual-mock" style="transform: perspective(600px) rotateY(4deg) rotateX(2deg);">
+          <div class="mock-header">
+            <div class="mock-dots">
+              <div class="mock-dot" style="background:#FF5F57"></div>
+              <div class="mock-dot" style="background:#FFBD2E"></div>
+              <div class="mock-dot" style="background:#28C840"></div>
+            </div>
+            <span class="mock-title">Parsn · SaaS Platform</span>
+          </div>
+          <div class="mock-bar w100" style="height:10px; background:var(--accent-light); margin-bottom:10px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <div style="background:var(--accent-light);border-radius:6px;height:36px;"></div>
+            <div style="background:#F8F8F8;border-radius:6px;height:36px;"></div>
+          </div>
+          <div class="mock-bar w85" style="height:6px;background:var(--accent);margin-bottom:6px;"></div>
+          <div class="mock-bar w100" style="height:6px;margin-bottom:6px;"></div>
+          <div class="mock-bar w75" style="height:6px;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:6px;">
+            <div style="background:var(--ink);color:#fff;font-size:9px;padding:5px 10px;border-radius:20px;font-weight:500;">Approve</div>
+            <div style="background:#F0F0F0;font-size:9px;padding:5px 10px;border-radius:20px;color:#888;">Cancel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section exp-section" id="experience">
+  <div class="section-header fade-in-up">
+    <span class="section-eyebrow">Professional history</span>
+    <h2 class="section-title">Where I've <em>worked</em></h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card fade-in-up">
+      <div class="exp-period">Jan 2024 – Jun 2024</div>
+      <div class="exp-role">UX/UI Designer</div>
+      <div class="exp-company">Parsn Technologies · B2B Enterprise SaaS</div>
+      <ul class="exp-bullets">
+        <li>Led full-cycle UX for a SaaS platform — research to interactive Figma prototypes</li>
+        <li>Developer-ready specs cut handoff revisions by <span class="exp-metric">30%</span> for 5-person cross-functional team</li>
+        <li>A/B tested two navigation concepts, increasing task completion by <span class="exp-metric">12%</span></li>
+      </ul>
+    </div>
+    <div class="exp-card fade-in-up">
+      <div class="exp-period">Aug 2023 – Dec 2023</div>
+      <div class="exp-role">UX/UI Intern</div>
+      <div class="exp-company">My World Tourism · Startup</div>
+      <ul class="exp-bullets">
+        <li>Redesigned homepage and key user journeys, lowering bounce rate by <span class="exp-metric">18%</span> post-testing</li>
+        <li>Conducted heuristic evaluations, user interviews, and usability testing</li>
+        <li>Translated research into actionable IA and navigation improvements within agile team</li>
+      </ul>
+    </div>
+    <div class="exp-card fade-in-up">
+      <div class="exp-period">2022 – 2024</div>
+      <div class="exp-role">Freelance UX/UI Designer</div>
+      <div class="exp-company">PeoplePerHour · Part-time</div>
+      <ul class="exp-bullets">
+        <li>Delivered <span class="exp-metric">5+</span> end-to-end UX/UI projects across consumer apps, e-commerce, and B2B SaaS</li>
+        <li>Managed client relationships and design deliverables independently</li>
+      </ul>
+    </div>
+    <div class="exp-card fade-in-up">
+      <div class="exp-period">2024 – Present</div>
+      <div class="exp-role">M.Sc. UX Design</div>
+      <div class="exp-company">Technische Hochschule Ingolstadt · Germany</div>
+      <ul class="exp-bullets">
+        <li>Focus: HCI, Interaction Design, AR/VR, Natural User Interfaces, HMI</li>
+        <li>Published at ACM Digital Library — MuC 2025 Student Research Competition</li>
+        <li>Awarded <span class="exp-metric">2nd place</span> at Germany's leading HCI conference</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section skills-section" id="skills">
+  <div class="section-header fade-in-up">
+    <span class="section-eyebrow">Capabilities</span>
+    <h2 class="section-title">What I <em>bring</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in-up">
+      <div class="skill-icon">◈</div>
+      <div class="skill-name">UX / UI Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">Interaction Design</span>
+        <span class="skill-tag">Information Architecture</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">WCAG Accessibility</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in-up">
+      <div class="skill-icon">◎</div>
+      <div class="skill-name">Research</div>
+      <div class="skill-tags">
+        <span class="skill-tag">User Interviews</span>
+        <span class="skill-tag">Usability Testing</span>
+        <span class="skill-tag">Heuristic Evaluation</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Data Visualisation</span>
+        <span class="skill-tag">Design Thinking</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in-up">
+      <div class="skill-icon">▣</div>
+      <div class="skill-name">Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">FigJam</span>
+        <span class="skill-tag">Miro</span>
+        <span class="skill-tag">Adobe XD</span>
+        <span class="skill-tag">Adobe Creative Suite</span>
+        <span class="skill-tag">Jira</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in-up">
+      <div class="skill-icon">⬡</div>
+      <div class="skill-name">Technical</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML / CSS</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Design Systems</span>
+        <span class="skill-tag">HMI Principles</span>
+        <span class="skill-tag">AR / VR Applications</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text fade-in-up">
+      <h2>
+        Designing for <em>humans</em>,<br>
+        validated with data
+      </h2>
+      <p>
+        I'm a UX designer based in Ingolstadt, Germany, currently pursuing my M.Sc. in User Experience Design at TH Ingolstadt. With a background in Software Engineering, I bridge the gap between research insights and production-ready design.
+      </p>
+      <p>
+        My work spans automotive HMI, B2B SaaS, and mobile applications — always grounded in user research, tested with real users, and measured against clear outcomes. My AwareDoor project was published in the ACM Digital Library and awarded 2nd place at MuC 2025, Germany's leading HCI conference.
+      </p>
+      <p>
+        I speak English (C1) and German (A2, improving actively). I'm available for Werkstudent positions in and around Ingolstadt and Munich.
+      </p>
+    </div>
+    <div class="about-creds fade-in-up">
+      <div class="cred-item">
+        <span class="cred-year">2025</span>
+        <div>
+          <div class="cred-title">ACM Publication — AwareDoor</div>
+          <div class="cred-sub">Enhancing Vehicle-Exit Safety via Multimodal Risk Communication · ACM Digital Library</div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-year">2025</span>
+        <div>
+          <div class="cred-title">2nd Place — MuC 2025 Student Research Competition</div>
+          <div class="cred-sub">Mensch und Computer Conference · Technische Universität Chemnitz, ACM, GI, German UPA</div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-year">2025</span>
+        <div>
+          <div class="cred-title">PUSH UX 2025 — Volunteer</div>
+          <div class="cred-sub">Germany's UX community conference</div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-year">2024</span>
+        <div>
+          <div class="cred-title">M.Sc. User Experience Design (ongoing)</div>
+          <div class="cred-sub">Technische Hochschule Ingolstadt · HCI, HMI, AR/VR, NUI</div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-year">2023</span>
+        <div>
+          <div class="cred-title">Google UX Design Certificate</div>
+          <div class="cred-sub">Coursera · Google UX Principles</div>
+        </div>
+      </div>
+      <div class="cred-item">
+        <span class="cred-year">2019–23</span>
+        <div>
+          <div class="cred-title">B.E. Information Technology</div>
+          <div class="cred-sub">BVCOEW Pune · Software Engineering, ML, AI, Design Thinking</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Let's build something<br><em>worth using</em></h2>
+  <p>Open to Werkstudent UX Design roles in Ingolstadt, Munich, and remote.<br>M.Sc. candidate · ACM published · Available from May 2026.</p>
+  <div class="cta-links">
+    <a href="mailto:simantinibhosale0130@gmail.com" class="btn-white">✉ Send me an email</a>
+    <a href="https://linkedin.com/in/simantini-bhosale" target="_blank" class="btn-ghost">LinkedIn →</a>
+    <a href="https://drive.google.com/file/d/1KJW3TvpL2vmb7cmnPs_nPeepgdLI8UxM/view?usp=drive_link" target="_blank" class="btn-ghost">Download resume →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Simantini Bhosale · UX Designer · Ingolstadt, Germany</p>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/simantini-bhosale" target="_blank">LinkedIn</a>
+    <a href="https://www.behance.net/simantibhosale1" target="_blank">Behance</a>
+    <a href="mailto:simantinibhosale0130@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
